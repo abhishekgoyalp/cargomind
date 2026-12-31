@@ -1,0 +1,301 @@
+audit_id,user_id,action,resource_id,created_at,details
+AUD-000001,USR-003,VIEW_SHIPMENT,SHP-000948,2026-10-31T14:55:00Z,Viewed shipment tracking timeline and risk breakdown.
+AUD-000002,USR-005,POLICY_QUERY,SOP-007,2026-10-31T21:33:00Z,Retrieved SOP citation via RAG Knowledge Agent.
+AUD-000003,USR-004,EXPORT_REPORT,RPT-SLA-Q4,2026-11-01T00:50:00Z,Exported operational KPI summary report (synthetic data).
+AUD-000004,USR-004,CREATE_TASK,TSK-000051,2026-11-01T02:07:00Z,Created operational follow-up task via CargoMind assistant.
+AUD-000005,USR-005,UPDATE_TASK,TSK-000300,2026-11-01T04:09:00Z,Updated task progress and carrier confirmation notes.
+AUD-000006,USR-007,POLICY_QUERY,SOP-002,2026-11-01T06:47:00Z,Retrieved SOP citation via RAG Knowledge Agent.
+AUD-000007,USR-002,CREATE_TASK,TSK-000007,2026-11-01T13:57:00Z,Created operational follow-up task via CargoMind assistant.
+AUD-000008,USR-003,UPDATE_ETA,SHP-000788,2026-11-01T16:26:00Z,Validated carrier-reported ETA against REF-005 route benchmarks.
+AUD-000009,USR-001,VIEW_SHIPMENT,SHP-000295,2026-11-01T22:26:00Z,Viewed shipment tracking timeline and risk breakdown.
+AUD-000010,USR-004,VIEW_SHIPMENT,SHP-000535,2026-11-02T04:15:00Z,Viewed shipment tracking timeline and risk breakdown.
+AUD-000011,USR-005,EXPORT_REPORT,RPT-RISK-DAILY,2026-11-02T04:51:00Z,Exported operational KPI summary report (synthetic data).
+AUD-000012,USR-004,VIEW_SHIPMENT,SHP-000165,2026-11-02T06:15:00Z,Viewed shipment tracking timeline and risk breakdown.
+AUD-000013,USR-004,POLICY_QUERY,SOP-003,2026-11-02T08:13:00Z,Retrieved SOP citation via RAG Knowledge Agent.
+AUD-000014,USR-005,CREATE_TASK,TSK-000277,2026-11-02T16:29:00Z,Created operational follow-up task via CargoMind assistant.
+AUD-000015,USR-007,UPDATE_TASK,TSK-000306,2026-11-02T17:48:00Z,Updated task progress and carrier confirmation notes.
+AUD-000016,USR-005,UPDATE_TASK,TSK-000029,2026-11-02T20:18:00Z,Updated task progress and carrier confirmation notes.
+AUD-000017,USR-006,POLICY_QUERY,REF-005,2026-11-03T06:54:00Z,Retrieved SOP citation via RAG Knowledge Agent.
+AUD-000018,USR-005,UPDATE_ETA,SHP-000217,2026-11-03T08:11:00Z,Validated carrier-reported ETA against REF-005 route benchmarks.
+AUD-000019,USR-001,VIEW_SHIPMENT,SHP-000803,2026-11-03T13:55:00Z,Viewed shipment tracking timeline and risk breakdown.
+AUD-000020,USR-005,LOGIN,PORTAL-WEB,2026-11-03T14:56:00Z,Authenticated session established via SSO (prototype).
+AUD-000021,USR-004,UPDATE_TASK,TSK-000283,2026-11-03T15:09:00Z,Updated task progress and carrier confirmation notes.
+AUD-000022,USR-003,UPDATE_ETA,SHP-000853,2026-11-03T15:36:00Z,Validated carrier-reported ETA against REF-005 route benchmarks.
+AUD-000023,USR-005,EXPORT_REPORT,RPT-CARRIER-Q4,2026-11-04T01:14:00Z,Exported operational KPI summary report (synthetic data).
+AUD-000024,USR-003,VIEW_SHIPMENT,SHP-000502,2026-11-04T11:54:00Z,Viewed shipment tracking timeline and risk breakdown.
+AUD-000025,USR-004,EXPORT_REPORT,RPT-SLA-Q4,2026-11-04T13:12:00Z,Exported operational KPI summary report (synthetic data).
+AUD-000026,USR-007,LOGIN,PORTAL-WEB,2026-11-04T16:08:00Z,Authenticated session established via SSO (prototype).
+AUD-000027,USR-007,LOGIN,PORTAL-WEB,2026-11-05T02:57:00Z,Authenticated session established via SSO (prototype).
+AUD-000028,USR-006,EXPORT_REPORT,RPT-CARRIER-Q4,2026-11-05T04:07:00Z,Exported operational KPI summary report (synthetic data).
+AUD-000029,USR-004,CREATE_TASK,TSK-000156,2026-11-05T04:32:00Z,Created operational follow-up task via CargoMind assistant.
+AUD-000030,USR-006,VIEW_SHIPMENT,SHP-000047,2026-11-05T08:25:00Z,Viewed shipment tracking timeline and risk breakdown.
+AUD-000031,USR-004,UPDATE_ETA,SHP-000303,2026-11-05T12:39:00Z,Validated carrier-reported ETA against REF-005 route benchmarks.
+AUD-000032,USR-004,UPDATE_ETA,SHP-000598,2026-11-06T05:20:00Z,Validated carrier-reported ETA against REF-005 route benchmarks.
+AUD-000033,USR-002,LOGIN,PORTAL-WEB,2026-11-06T17:33:00Z,Authenticated session established via SSO (prototype).
+AUD-000034,USR-002,UPDATE_ETA,SHP-000653,2026-11-06T20:44:00Z,Validated carrier-reported ETA against REF-005 route benchmarks.
+AUD-000035,USR-006,EXPORT_REPORT,RPT-RISK-DAILY,2026-11-06T20:45:00Z,Exported operational KPI summary report (synthetic data).
+AUD-000036,USR-004,EXPORT_REPORT,RPT-CARRIER-Q4,2026-11-07T09:51:00Z,Exported operational KPI summary report (synthetic data).
+AUD-000037,USR-005,UPDATE_ETA,SHP-000233,2026-11-07T18:14:00Z,Validated carrier-reported ETA against REF-005 route benchmarks.
+AUD-000038,USR-003,UPDATE_ETA,SHP-000627,2026-11-07T22:23:00Z,Validated carrier-reported ETA against REF-005 route benchmarks.
+AUD-000039,USR-006,EXPORT_REPORT,RPT-RISK-DAILY,2026-11-07T22:24:00Z,Exported operational KPI summary report (synthetic data).
+AUD-000040,USR-006,POLICY_QUERY,SOP-003,2026-11-07T23:42:00Z,Retrieved SOP citation via RAG Knowledge Agent.
+AUD-000041,USR-007,UPDATE_TASK,TSK-000034,2026-11-08T10:23:00Z,Updated task progress and carrier confirmation notes.
+AUD-000042,USR-004,LOGIN,PORTAL-WEB,2026-11-08T11:36:00Z,Authenticated session established via SSO (prototype).
+AUD-000043,USR-002,CREATE_TASK,TSK-000118,2026-11-08T12:54:00Z,Created operational follow-up task via CargoMind assistant.
+AUD-000044,USR-001,UPDATE_TASK,TSK-000267,2026-11-08T19:15:00Z,Updated task progress and carrier confirmation notes.
+AUD-000045,USR-006,EXPORT_REPORT,RPT-SLA-Q4,2026-11-09T06:43:00Z,Exported operational KPI summary report (synthetic data).
+AUD-000046,USR-003,CREATE_TASK,TSK-000028,2026-11-09T18:16:00Z,Created operational follow-up task via CargoMind assistant.
+AUD-000047,USR-004,LOGIN,PORTAL-WEB,2026-11-09T21:09:00Z,Authenticated session established via SSO (prototype).
+AUD-000048,USR-005,LOGIN,PORTAL-WEB,2026-11-10T00:43:00Z,Authenticated session established via SSO (prototype).
+AUD-000049,USR-004,VIEW_SHIPMENT,SHP-000003,2026-11-10T08:18:00Z,Viewed shipment tracking timeline and risk breakdown.
+AUD-000050,USR-001,POLICY_QUERY,SOP-007,2026-11-10T12:31:00Z,Retrieved SOP citation via RAG Knowledge Agent.
+AUD-000051,USR-004,CREATE_TASK,TSK-000310,2026-11-10T16:44:00Z,Created operational follow-up task via CargoMind assistant.
+AUD-000052,USR-004,CREATE_TASK,TSK-000310,2026-11-10T19:23:00Z,Created operational follow-up task via CargoMind assistant.
+AUD-000053,USR-006,EXPORT_REPORT,RPT-RISK-DAILY,2026-11-11T04:04:00Z,Exported operational KPI summary report (synthetic data).
+AUD-000054,USR-003,CREATE_TASK,TSK-000078,2026-11-11T05:54:00Z,Created operational follow-up task via CargoMind assistant.
+AUD-000055,USR-003,CREATE_TASK,TSK-000064,2026-11-11T06:48:00Z,Created operational follow-up task via CargoMind assistant.
+AUD-000056,USR-006,EXPORT_REPORT,RPT-RISK-DAILY,2026-11-11T17:48:00Z,Exported operational KPI summary report (synthetic data).
+AUD-000057,USR-005,UPDATE_TASK,TSK-000020,2026-11-11T18:31:00Z,Updated task progress and carrier confirmation notes.
+AUD-000058,USR-005,VIEW_SHIPMENT,SHP-000870,2026-11-11T19:03:00Z,Viewed shipment tracking timeline and risk breakdown.
+AUD-000059,USR-005,LOGIN,PORTAL-WEB,2026-11-12T00:40:00Z,Authenticated session established via SSO (prototype).
+AUD-000060,USR-007,UPDATE_TASK,TSK-000209,2026-11-12T06:14:00Z,Updated task progress and carrier confirmation notes.
+AUD-000061,USR-003,LOGIN,PORTAL-WEB,2026-11-12T08:34:00Z,Authenticated session established via SSO (prototype).
+AUD-000062,USR-007,LOGIN,PORTAL-WEB,2026-11-12T11:20:00Z,Authenticated session established via SSO (prototype).
+AUD-000063,USR-003,VIEW_SHIPMENT,SHP-000491,2026-11-12T12:29:00Z,Viewed shipment tracking timeline and risk breakdown.
+AUD-000064,USR-007,CREATE_TASK,TSK-000179,2026-11-12T15:08:00Z,Created operational follow-up task via CargoMind assistant.
+AUD-000065,USR-004,UPDATE_ETA,SHP-000745,2026-11-12T19:30:00Z,Validated carrier-reported ETA against REF-005 route benchmarks.
+AUD-000066,USR-002,UPDATE_TASK,TSK-000023,2026-11-13T03:39:00Z,Updated task progress and carrier confirmation notes.
+AUD-000067,USR-006,EXPORT_REPORT,RPT-RISK-DAILY,2026-11-13T05:31:00Z,Exported operational KPI summary report (synthetic data).
+AUD-000068,USR-001,LOGIN,PORTAL-WEB,2026-11-13T11:42:00Z,Authenticated session established via SSO (prototype).
+AUD-000069,USR-005,LOGIN,PORTAL-WEB,2026-11-13T18:52:00Z,Authenticated session established via SSO (prototype).
+AUD-000070,USR-001,POLICY_QUERY,SOP-003,2026-11-14T01:33:00Z,Retrieved SOP citation via RAG Knowledge Agent.
+AUD-000071,USR-001,UPDATE_TASK,TSK-000004,2026-11-14T18:10:00Z,Updated task progress and carrier confirmation notes.
+AUD-000072,USR-005,CREATE_TASK,TSK-000306,2026-11-14T19:16:00Z,Created operational follow-up task via CargoMind assistant.
+AUD-000073,USR-005,POLICY_QUERY,REF-003,2026-11-14T20:47:00Z,Retrieved SOP citation via RAG Knowledge Agent.
+AUD-000074,USR-004,LOGIN,PORTAL-WEB,2026-11-15T04:30:00Z,Authenticated session established via SSO (prototype).
+AUD-000075,USR-005,EXPORT_REPORT,RPT-CARRIER-Q4,2026-11-15T07:53:00Z,Exported operational KPI summary report (synthetic data).
+AUD-000076,USR-004,CREATE_TASK,TSK-000193,2026-11-15T22:22:00Z,Created operational follow-up task via CargoMind assistant.
+AUD-000077,USR-005,CREATE_TASK,TSK-000291,2026-11-16T10:39:00Z,Created operational follow-up task via CargoMind assistant.
+AUD-000078,USR-007,UPDATE_ETA,SHP-000143,2026-11-16T13:55:00Z,Validated carrier-reported ETA against REF-005 route benchmarks.
+AUD-000079,USR-001,VIEW_SHIPMENT,SHP-000279,2026-11-16T14:48:00Z,Viewed shipment tracking timeline and risk breakdown.
+AUD-000080,USR-005,LOGIN,PORTAL-WEB,2026-11-16T18:35:00Z,Authenticated session established via SSO (prototype).
+AUD-000081,USR-002,UPDATE_ETA,SHP-000229,2026-11-16T19:31:00Z,Validated carrier-reported ETA against REF-005 route benchmarks.
+AUD-000082,USR-001,CREATE_TASK,TSK-000075,2026-11-17T02:16:00Z,Created operational follow-up task via CargoMind assistant.
+AUD-000083,USR-007,CREATE_TASK,TSK-000296,2026-11-17T03:20:00Z,Created operational follow-up task via CargoMind assistant.
+AUD-000084,USR-005,UPDATE_TASK,TSK-000304,2026-11-17T04:00:00Z,Updated task progress and carrier confirmation notes.
+AUD-000085,USR-007,UPDATE_TASK,TSK-000270,2026-11-17T12:31:00Z,Updated task progress and carrier confirmation notes.
+AUD-000086,USR-005,EXPORT_REPORT,RPT-SLA-Q4,2026-11-18T01:35:00Z,Exported operational KPI summary report (synthetic data).
+AUD-000087,USR-004,UPDATE_TASK,TSK-000311,2026-11-18T03:22:00Z,Updated task progress and carrier confirmation notes.
+AUD-000088,USR-006,VIEW_SHIPMENT,SHP-000400,2026-11-18T03:43:00Z,Viewed shipment tracking timeline and risk breakdown.
+AUD-000089,USR-005,UPDATE_TASK,TSK-000078,2026-11-18T04:15:00Z,Updated task progress and carrier confirmation notes.
+AUD-000090,USR-003,LOGIN,PORTAL-WEB,2026-11-18T17:06:00Z,Authenticated session established via SSO (prototype).
+AUD-000091,USR-001,UPDATE_ETA,SHP-000697,2026-11-19T11:11:00Z,Validated carrier-reported ETA against REF-005 route benchmarks.
+AUD-000092,USR-001,VIEW_SHIPMENT,SHP-000222,2026-11-19T13:17:00Z,Viewed shipment tracking timeline and risk breakdown.
+AUD-000093,USR-006,EXPORT_REPORT,RPT-SLA-Q4,2026-11-19T15:52:00Z,Exported operational KPI summary report (synthetic data).
+AUD-000094,USR-004,VIEW_SHIPMENT,SHP-000317,2026-11-19T18:27:00Z,Viewed shipment tracking timeline and risk breakdown.
+AUD-000095,USR-003,EXPORT_REPORT,RPT-CARRIER-Q4,2026-11-20T07:45:00Z,Exported operational KPI summary report (synthetic data).
+AUD-000096,USR-004,UPDATE_ETA,SHP-000233,2026-11-20T11:11:00Z,Validated carrier-reported ETA against REF-005 route benchmarks.
+AUD-000097,USR-001,UPDATE_ETA,SHP-000920,2026-11-20T14:00:00Z,Validated carrier-reported ETA against REF-005 route benchmarks.
+AUD-000098,USR-004,UPDATE_ETA,SHP-000308,2026-11-20T20:22:00Z,Validated carrier-reported ETA against REF-005 route benchmarks.
+AUD-000099,USR-003,CREATE_TASK,TSK-000065,2026-11-20T23:22:00Z,Created operational follow-up task via CargoMind assistant.
+AUD-000100,USR-007,POLICY_QUERY,SOP-009,2026-11-20T23:33:00Z,Retrieved SOP citation via RAG Knowledge Agent.
+AUD-000101,USR-003,EXPORT_REPORT,RPT-RISK-DAILY,2026-11-21T00:09:00Z,Exported operational KPI summary report (synthetic data).
+AUD-000102,USR-002,UPDATE_TASK,TSK-000105,2026-11-21T11:39:00Z,Updated task progress and carrier confirmation notes.
+AUD-000103,USR-001,VIEW_SHIPMENT,SHP-000480,2026-11-21T13:09:00Z,Viewed shipment tracking timeline and risk breakdown.
+AUD-000104,USR-001,CREATE_TASK,TSK-000291,2026-11-21T16:47:00Z,Created operational follow-up task via CargoMind assistant.
+AUD-000105,USR-001,LOGIN,PORTAL-WEB,2026-11-21T21:35:00Z,Authenticated session established via SSO (prototype).
+AUD-000106,USR-007,UPDATE_TASK,TSK-000044,2026-11-21T22:43:00Z,Updated task progress and carrier confirmation notes.
+AUD-000107,USR-004,CREATE_TASK,TSK-000120,2026-11-21T23:38:00Z,Created operational follow-up task via CargoMind assistant.
+AUD-000108,USR-003,UPDATE_TASK,TSK-000258,2026-11-22T00:58:00Z,Updated task progress and carrier confirmation notes.
+AUD-000109,USR-005,UPDATE_ETA,SHP-000619,2026-11-22T02:00:00Z,Validated carrier-reported ETA against REF-005 route benchmarks.
+AUD-000110,USR-001,VIEW_SHIPMENT,SHP-000588,2026-11-22T17:54:00Z,Viewed shipment tracking timeline and risk breakdown.
+AUD-000111,USR-001,UPDATE_ETA,SHP-000587,2026-11-23T08:11:00Z,Validated carrier-reported ETA against REF-005 route benchmarks.
+AUD-000112,USR-003,LOGIN,PORTAL-WEB,2026-11-23T23:16:00Z,Authenticated session established via SSO (prototype).
+AUD-000113,USR-002,POLICY_QUERY,SOP-010,2026-11-24T00:38:00Z,Retrieved SOP citation via RAG Knowledge Agent.
+AUD-000114,USR-002,UPDATE_ETA,SHP-000194,2026-11-24T07:28:00Z,Validated carrier-reported ETA against REF-005 route benchmarks.
+AUD-000115,USR-005,UPDATE_TASK,TSK-000144,2026-11-24T08:32:00Z,Updated task progress and carrier confirmation notes.
+AUD-000116,USR-001,CREATE_TASK,TSK-000219,2026-11-24T10:07:00Z,Created operational follow-up task via CargoMind assistant.
+AUD-000117,USR-007,VIEW_SHIPMENT,SHP-000406,2026-11-24T23:15:00Z,Viewed shipment tracking timeline and risk breakdown.
+AUD-000118,USR-004,EXPORT_REPORT,RPT-SLA-Q4,2026-11-25T20:09:00Z,Exported operational KPI summary report (synthetic data).
+AUD-000119,USR-007,CREATE_TASK,TSK-000037,2026-11-25T22:41:00Z,Created operational follow-up task via CargoMind assistant.
+AUD-000120,USR-007,CREATE_TASK,TSK-000233,2026-11-26T03:09:00Z,Created operational follow-up task via CargoMind assistant.
+AUD-000121,USR-004,EXPORT_REPORT,RPT-SLA-Q4,2026-11-26T03:58:00Z,Exported operational KPI summary report (synthetic data).
+AUD-000122,USR-007,UPDATE_ETA,SHP-000295,2026-11-26T12:08:00Z,Validated carrier-reported ETA against REF-005 route benchmarks.
+AUD-000123,USR-006,EXPORT_REPORT,RPT-RISK-DAILY,2026-11-26T12:13:00Z,Exported operational KPI summary report (synthetic data).
+AUD-000124,USR-007,CREATE_TASK,TSK-000012,2026-11-26T14:35:00Z,Created operational follow-up task via CargoMind assistant.
+AUD-000125,USR-004,UPDATE_TASK,TSK-000045,2026-11-26T14:45:00Z,Updated task progress and carrier confirmation notes.
+AUD-000126,USR-001,UPDATE_TASK,TSK-000301,2026-11-26T21:16:00Z,Updated task progress and carrier confirmation notes.
+AUD-000127,USR-003,UPDATE_TASK,TSK-000206,2026-11-26T21:41:00Z,Updated task progress and carrier confirmation notes.
+AUD-000128,USR-006,LOGIN,PORTAL-WEB,2026-11-26T22:40:00Z,Authenticated session established via SSO (prototype).
+AUD-000129,USR-003,UPDATE_TASK,TSK-000162,2026-11-27T04:43:00Z,Updated task progress and carrier confirmation notes.
+AUD-000130,USR-006,LOGIN,PORTAL-WEB,2026-11-27T07:16:00Z,Authenticated session established via SSO (prototype).
+AUD-000131,USR-001,LOGIN,PORTAL-WEB,2026-11-27T11:31:00Z,Authenticated session established via SSO (prototype).
+AUD-000132,USR-002,UPDATE_TASK,TSK-000058,2026-11-27T12:15:00Z,Updated task progress and carrier confirmation notes.
+AUD-000133,USR-007,VIEW_SHIPMENT,SHP-000230,2026-11-27T13:59:00Z,Viewed shipment tracking timeline and risk breakdown.
+AUD-000134,USR-002,UPDATE_ETA,SHP-000414,2026-11-27T15:20:00Z,Validated carrier-reported ETA against REF-005 route benchmarks.
+AUD-000135,USR-004,VIEW_SHIPMENT,SHP-000654,2026-11-27T15:56:00Z,Viewed shipment tracking timeline and risk breakdown.
+AUD-000136,USR-002,VIEW_SHIPMENT,SHP-000617,2026-11-27T23:04:00Z,Viewed shipment tracking timeline and risk breakdown.
+AUD-000137,USR-005,LOGIN,PORTAL-WEB,2026-11-28T08:06:00Z,Authenticated session established via SSO (prototype).
+AUD-000138,USR-005,EXPORT_REPORT,RPT-SLA-Q4,2026-11-28T12:50:00Z,Exported operational KPI summary report (synthetic data).
+AUD-000139,USR-005,CREATE_TASK,TSK-000288,2026-11-29T06:14:00Z,Created operational follow-up task via CargoMind assistant.
+AUD-000140,USR-006,EXPORT_REPORT,RPT-CARRIER-Q4,2026-11-29T09:28:00Z,Exported operational KPI summary report (synthetic data).
+AUD-000141,USR-007,POLICY_QUERY,REF-004,2026-11-29T11:40:00Z,Retrieved SOP citation via RAG Knowledge Agent.
+AUD-000142,USR-001,UPDATE_ETA,SHP-000980,2026-11-29T14:35:00Z,Validated carrier-reported ETA against REF-005 route benchmarks.
+AUD-000143,USR-002,POLICY_QUERY,REF-005,2026-11-30T03:35:00Z,Retrieved SOP citation via RAG Knowledge Agent.
+AUD-000144,USR-004,UPDATE_TASK,TSK-000056,2026-11-30T04:24:00Z,Updated task progress and carrier confirmation notes.
+AUD-000145,USR-007,UPDATE_ETA,SHP-000849,2026-11-30T08:04:00Z,Validated carrier-reported ETA against REF-005 route benchmarks.
+AUD-000146,USR-004,EXPORT_REPORT,RPT-RISK-DAILY,2026-12-01T03:52:00Z,Exported operational KPI summary report (synthetic data).
+AUD-000147,USR-001,UPDATE_TASK,TSK-000044,2026-12-01T06:02:00Z,Updated task progress and carrier confirmation notes.
+AUD-000148,USR-002,UPDATE_TASK,TSK-000264,2026-12-01T08:23:00Z,Updated task progress and carrier confirmation notes.
+AUD-000149,USR-007,VIEW_SHIPMENT,SHP-000720,2026-12-01T23:40:00Z,Viewed shipment tracking timeline and risk breakdown.
+AUD-000150,USR-007,UPDATE_TASK,TSK-000015,2026-12-02T04:25:00Z,Updated task progress and carrier confirmation notes.
+AUD-000151,USR-002,LOGIN,PORTAL-WEB,2026-12-02T04:37:00Z,Authenticated session established via SSO (prototype).
+AUD-000152,USR-007,UPDATE_ETA,SHP-000340,2026-12-02T12:38:00Z,Validated carrier-reported ETA against REF-005 route benchmarks.
+AUD-000153,USR-007,VIEW_SHIPMENT,SHP-000076,2026-12-02T13:33:00Z,Viewed shipment tracking timeline and risk breakdown.
+AUD-000154,USR-006,EXPORT_REPORT,RPT-SLA-Q4,2026-12-02T14:56:00Z,Exported operational KPI summary report (synthetic data).
+AUD-000155,USR-003,EXPORT_REPORT,RPT-RISK-DAILY,2026-12-02T18:28:00Z,Exported operational KPI summary report (synthetic data).
+AUD-000156,USR-002,UPDATE_TASK,TSK-000260,2026-12-02T18:40:00Z,Updated task progress and carrier confirmation notes.
+AUD-000157,USR-003,CREATE_TASK,TSK-000310,2026-12-02T23:52:00Z,Created operational follow-up task via CargoMind assistant.
+AUD-000158,USR-002,CREATE_TASK,TSK-000079,2026-12-02T23:58:00Z,Created operational follow-up task via CargoMind assistant.
+AUD-000159,USR-005,CREATE_TASK,TSK-000302,2026-12-03T04:38:00Z,Created operational follow-up task via CargoMind assistant.
+AUD-000160,USR-001,UPDATE_TASK,TSK-000010,2026-12-03T08:08:00Z,Updated task progress and carrier confirmation notes.
+AUD-000161,USR-003,LOGIN,PORTAL-WEB,2026-12-03T18:31:00Z,Authenticated session established via SSO (prototype).
+AUD-000162,USR-005,UPDATE_TASK,TSK-000102,2026-12-04T00:22:00Z,Updated task progress and carrier confirmation notes.
+AUD-000163,USR-007,LOGIN,PORTAL-WEB,2026-12-04T00:43:00Z,Authenticated session established via SSO (prototype).
+AUD-000164,USR-007,LOGIN,PORTAL-WEB,2026-12-04T01:08:00Z,Authenticated session established via SSO (prototype).
+AUD-000165,USR-002,LOGIN,PORTAL-WEB,2026-12-04T07:17:00Z,Authenticated session established via SSO (prototype).
+AUD-000166,USR-006,VIEW_SHIPMENT,SHP-000340,2026-12-04T09:12:00Z,Viewed shipment tracking timeline and risk breakdown.
+AUD-000167,USR-002,UPDATE_ETA,SHP-000122,2026-12-05T05:54:00Z,Validated carrier-reported ETA against REF-005 route benchmarks.
+AUD-000168,USR-003,UPDATE_TASK,TSK-000183,2026-12-05T09:55:00Z,Updated task progress and carrier confirmation notes.
+AUD-000169,USR-005,UPDATE_TASK,TSK-000083,2026-12-05T13:14:00Z,Updated task progress and carrier confirmation notes.
+AUD-000170,USR-003,LOGIN,PORTAL-WEB,2026-12-06T03:19:00Z,Authenticated session established via SSO (prototype).
+AUD-000171,USR-001,LOGIN,PORTAL-WEB,2026-12-06T03:21:00Z,Authenticated session established via SSO (prototype).
+AUD-000172,USR-005,EXPORT_REPORT,RPT-SLA-Q4,2026-12-06T09:00:00Z,Exported operational KPI summary report (synthetic data).
+AUD-000173,USR-001,VIEW_SHIPMENT,SHP-000298,2026-12-06T11:32:00Z,Viewed shipment tracking timeline and risk breakdown.
+AUD-000174,USR-004,VIEW_SHIPMENT,SHP-000602,2026-12-06T21:26:00Z,Viewed shipment tracking timeline and risk breakdown.
+AUD-000175,USR-003,CREATE_TASK,TSK-000030,2026-12-07T07:13:00Z,Created operational follow-up task via CargoMind assistant.
+AUD-000176,USR-006,POLICY_QUERY,SOP-008,2026-12-07T14:59:00Z,Retrieved SOP citation via RAG Knowledge Agent.
+AUD-000177,USR-006,VIEW_SHIPMENT,SHP-000977,2026-12-07T17:36:00Z,Viewed shipment tracking timeline and risk breakdown.
+AUD-000178,USR-004,CREATE_TASK,TSK-000298,2026-12-07T19:44:00Z,Created operational follow-up task via CargoMind assistant.
+AUD-000179,USR-004,POLICY_QUERY,REF-005,2026-12-07T22:23:00Z,Retrieved SOP citation via RAG Knowledge Agent.
+AUD-000180,USR-003,LOGIN,PORTAL-WEB,2026-12-08T10:41:00Z,Authenticated session established via SSO (prototype).
+AUD-000181,USR-001,LOGIN,PORTAL-WEB,2026-12-08T18:37:00Z,Authenticated session established via SSO (prototype).
+AUD-000182,USR-004,UPDATE_ETA,SHP-000690,2026-12-08T20:07:00Z,Validated carrier-reported ETA against REF-005 route benchmarks.
+AUD-000183,USR-003,UPDATE_ETA,SHP-000765,2026-12-08T22:11:00Z,Validated carrier-reported ETA against REF-005 route benchmarks.
+AUD-000184,USR-007,VIEW_SHIPMENT,SHP-000231,2026-12-09T15:51:00Z,Viewed shipment tracking timeline and risk breakdown.
+AUD-000185,USR-006,POLICY_QUERY,SOP-001,2026-12-09T17:57:00Z,Retrieved SOP citation via RAG Knowledge Agent.
+AUD-000186,USR-004,CREATE_TASK,TSK-000170,2026-12-10T03:40:00Z,Created operational follow-up task via CargoMind assistant.
+AUD-000187,USR-007,UPDATE_ETA,SHP-000678,2026-12-10T04:44:00Z,Validated carrier-reported ETA against REF-005 route benchmarks.
+AUD-000188,USR-003,UPDATE_ETA,SHP-000479,2026-12-10T10:24:00Z,Validated carrier-reported ETA against REF-005 route benchmarks.
+AUD-000189,USR-002,CREATE_TASK,TSK-000266,2026-12-10T13:18:00Z,Created operational follow-up task via CargoMind assistant.
+AUD-000190,USR-007,VIEW_SHIPMENT,SHP-000049,2026-12-10T18:00:00Z,Viewed shipment tracking timeline and risk breakdown.
+AUD-000191,USR-004,EXPORT_REPORT,RPT-SLA-Q4,2026-12-11T07:55:00Z,Exported operational KPI summary report (synthetic data).
+AUD-000192,USR-005,POLICY_QUERY,REF-006,2026-12-11T10:01:00Z,Retrieved SOP citation via RAG Knowledge Agent.
+AUD-000193,USR-007,LOGIN,PORTAL-WEB,2026-12-11T12:19:00Z,Authenticated session established via SSO (prototype).
+AUD-000194,USR-002,LOGIN,PORTAL-WEB,2026-12-11T14:58:00Z,Authenticated session established via SSO (prototype).
+AUD-000195,USR-005,CREATE_TASK,TSK-000169,2026-12-11T16:37:00Z,Created operational follow-up task via CargoMind assistant.
+AUD-000196,USR-004,VIEW_SHIPMENT,SHP-000084,2026-12-12T06:12:00Z,Viewed shipment tracking timeline and risk breakdown.
+AUD-000197,USR-007,VIEW_SHIPMENT,SHP-000240,2026-12-12T10:14:00Z,Viewed shipment tracking timeline and risk breakdown.
+AUD-000198,USR-001,POLICY_QUERY,REF-001,2026-12-13T19:53:00Z,Retrieved SOP citation via RAG Knowledge Agent.
+AUD-000199,USR-002,CREATE_TASK,TSK-000261,2026-12-14T05:40:00Z,Created operational follow-up task via CargoMind assistant.
+AUD-000200,USR-005,UPDATE_ETA,SHP-000898,2026-12-14T10:01:00Z,Validated carrier-reported ETA against REF-005 route benchmarks.
+AUD-000201,USR-003,CREATE_TASK,TSK-000213,2026-12-14T16:02:00Z,Created operational follow-up task via CargoMind assistant.
+AUD-000202,USR-006,EXPORT_REPORT,RPT-CARRIER-Q4,2026-12-14T23:31:00Z,Exported operational KPI summary report (synthetic data).
+AUD-000203,USR-004,EXPORT_REPORT,RPT-SLA-Q4,2026-12-14T23:53:00Z,Exported operational KPI summary report (synthetic data).
+AUD-000204,USR-005,VIEW_SHIPMENT,SHP-000055,2026-12-15T15:36:00Z,Viewed shipment tracking timeline and risk breakdown.
+AUD-000205,USR-007,LOGIN,PORTAL-WEB,2026-12-15T20:09:00Z,Authenticated session established via SSO (prototype).
+AUD-000206,USR-001,UPDATE_ETA,SHP-000096,2026-12-15T22:01:00Z,Validated carrier-reported ETA against REF-005 route benchmarks.
+AUD-000207,USR-006,LOGIN,PORTAL-WEB,2026-12-15T22:27:00Z,Authenticated session established via SSO (prototype).
+AUD-000208,USR-004,CREATE_TASK,TSK-000212,2026-12-16T02:53:00Z,Created operational follow-up task via CargoMind assistant.
+AUD-000209,USR-004,EXPORT_REPORT,RPT-RISK-DAILY,2026-12-17T02:40:00Z,Exported operational KPI summary report (synthetic data).
+AUD-000210,USR-002,POLICY_QUERY,REF-001,2026-12-17T10:31:00Z,Retrieved SOP citation via RAG Knowledge Agent.
+AUD-000211,USR-003,UPDATE_ETA,SHP-000003,2026-12-17T17:49:00Z,Validated carrier-reported ETA against REF-005 route benchmarks.
+AUD-000212,USR-002,UPDATE_ETA,SHP-000203,2026-12-17T18:48:00Z,Validated carrier-reported ETA against REF-005 route benchmarks.
+AUD-000213,USR-003,POLICY_QUERY,REF-004,2026-12-18T06:23:00Z,Retrieved SOP citation via RAG Knowledge Agent.
+AUD-000214,USR-004,POLICY_QUERY,SOP-009,2026-12-18T06:32:00Z,Retrieved SOP citation via RAG Knowledge Agent.
+AUD-000215,USR-005,VIEW_SHIPMENT,SHP-000074,2026-12-18T15:52:00Z,Viewed shipment tracking timeline and risk breakdown.
+AUD-000216,USR-006,EXPORT_REPORT,RPT-RISK-DAILY,2026-12-18T21:36:00Z,Exported operational KPI summary report (synthetic data).
+AUD-000217,USR-007,UPDATE_TASK,TSK-000220,2026-12-19T11:52:00Z,Updated task progress and carrier confirmation notes.
+AUD-000218,USR-002,CREATE_TASK,TSK-000138,2026-12-19T12:45:00Z,Created operational follow-up task via CargoMind assistant.
+AUD-000219,USR-006,VIEW_SHIPMENT,SHP-000140,2026-12-20T02:36:00Z,Viewed shipment tracking timeline and risk breakdown.
+AUD-000220,USR-006,VIEW_SHIPMENT,SHP-000253,2026-12-20T11:13:00Z,Viewed shipment tracking timeline and risk breakdown.
+AUD-000221,USR-003,POLICY_QUERY,REF-004,2026-12-20T12:16:00Z,Retrieved SOP citation via RAG Knowledge Agent.
+AUD-000222,USR-001,UPDATE_ETA,SHP-000317,2026-12-20T13:56:00Z,Validated carrier-reported ETA against REF-005 route benchmarks.
+AUD-000223,USR-007,LOGIN,PORTAL-WEB,2026-12-20T23:18:00Z,Authenticated session established via SSO (prototype).
+AUD-000224,USR-007,LOGIN,PORTAL-WEB,2026-12-21T03:04:00Z,Authenticated session established via SSO (prototype).
+AUD-000225,USR-001,LOGIN,PORTAL-WEB,2026-12-21T07:17:00Z,Authenticated session established via SSO (prototype).
+AUD-000226,USR-001,UPDATE_TASK,TSK-000060,2026-12-21T08:55:00Z,Updated task progress and carrier confirmation notes.
+AUD-000227,USR-004,CREATE_TASK,TSK-000169,2026-12-21T11:20:00Z,Created operational follow-up task via CargoMind assistant.
+AUD-000228,USR-004,LOGIN,PORTAL-WEB,2026-12-21T13:54:00Z,Authenticated session established via SSO (prototype).
+AUD-000229,USR-007,UPDATE_TASK,TSK-000200,2026-12-21T13:55:00Z,Updated task progress and carrier confirmation notes.
+AUD-000230,USR-005,VIEW_SHIPMENT,SHP-000967,2026-12-21T14:53:00Z,Viewed shipment tracking timeline and risk breakdown.
+AUD-000231,USR-001,POLICY_QUERY,REF-001,2026-12-21T18:42:00Z,Retrieved SOP citation via RAG Knowledge Agent.
+AUD-000232,USR-007,UPDATE_ETA,SHP-000894,2026-12-21T19:30:00Z,Validated carrier-reported ETA against REF-005 route benchmarks.
+AUD-000233,USR-007,POLICY_QUERY,REF-001,2026-12-22T09:50:00Z,Retrieved SOP citation via RAG Knowledge Agent.
+AUD-000234,USR-004,POLICY_QUERY,SOP-007,2026-12-22T10:04:00Z,Retrieved SOP citation via RAG Knowledge Agent.
+AUD-000235,USR-003,VIEW_SHIPMENT,SHP-000774,2026-12-22T12:48:00Z,Viewed shipment tracking timeline and risk breakdown.
+AUD-000236,USR-002,UPDATE_ETA,SHP-000652,2026-12-23T08:50:00Z,Validated carrier-reported ETA against REF-005 route benchmarks.
+AUD-000237,USR-003,EXPORT_REPORT,RPT-RISK-DAILY,2026-12-23T12:59:00Z,Exported operational KPI summary report (synthetic data).
+AUD-000238,USR-004,POLICY_QUERY,REF-004,2026-12-24T01:42:00Z,Retrieved SOP citation via RAG Knowledge Agent.
+AUD-000239,USR-004,EXPORT_REPORT,RPT-CARRIER-Q4,2026-12-24T04:57:00Z,Exported operational KPI summary report (synthetic data).
+AUD-000240,USR-007,VIEW_SHIPMENT,SHP-000498,2026-12-24T07:32:00Z,Viewed shipment tracking timeline and risk breakdown.
+AUD-000241,USR-003,LOGIN,PORTAL-WEB,2026-12-24T16:24:00Z,Authenticated session established via SSO (prototype).
+AUD-000242,USR-006,EXPORT_REPORT,RPT-CARRIER-Q4,2026-12-26T00:58:00Z,Exported operational KPI summary report (synthetic data).
+AUD-000243,USR-005,UPDATE_ETA,SHP-000697,2026-12-26T02:12:00Z,Validated carrier-reported ETA against REF-005 route benchmarks.
+AUD-000244,USR-006,EXPORT_REPORT,RPT-SLA-Q4,2026-12-26T07:02:00Z,Exported operational KPI summary report (synthetic data).
+AUD-000245,USR-002,UPDATE_ETA,SHP-000755,2026-12-26T14:40:00Z,Validated carrier-reported ETA against REF-005 route benchmarks.
+AUD-000246,USR-001,UPDATE_TASK,TSK-000135,2026-12-26T14:46:00Z,Updated task progress and carrier confirmation notes.
+AUD-000247,USR-003,APPROVE_NOTIFICATION,DRF-000050,2026-12-26T20:57:00Z,APPROVE_NOTIFICATION for shipment SHP-000286 draft (EMAIL); policy check SOP-004/SOP-009.
+AUD-000248,USR-004,APPROVE_NOTIFICATION,DRF-000048,2026-12-27T02:48:00Z,APPROVE_NOTIFICATION for shipment SHP-000758 draft (SMS_ALERT); policy check SOP-004/SOP-009.
+AUD-000249,USR-005,REJECT_NOTIFICATION,DRF-000015,2026-12-27T06:23:00Z,REJECT_NOTIFICATION for shipment SHP-000722 draft (EMAIL); policy check SOP-004/SOP-009.
+AUD-000250,USR-004,CREATE_TASK,TSK-000148,2026-12-27T06:36:00Z,Created operational follow-up task via CargoMind assistant.
+AUD-000251,USR-005,APPROVE_NOTIFICATION,DRF-000013,2026-12-27T06:51:00Z,APPROVE_NOTIFICATION for shipment SHP-000088 draft (SMS_ALERT); policy check SOP-004/SOP-009.
+AUD-000252,USR-002,LOGIN,PORTAL-WEB,2026-12-27T07:32:00Z,Authenticated session established via SSO (prototype).
+AUD-000253,USR-005,APPROVE_NOTIFICATION,DRF-000038,2026-12-27T09:28:00Z,APPROVE_NOTIFICATION for shipment SHP-000479 draft (PORTAL_MESSAGE); policy check SOP-004/SOP-009.
+AUD-000254,USR-001,UPDATE_TASK,TSK-000059,2026-12-27T16:28:00Z,Updated task progress and carrier confirmation notes.
+AUD-000255,USR-005,REJECT_NOTIFICATION,DRF-000037,2026-12-27T18:43:00Z,REJECT_NOTIFICATION for shipment SHP-000223 draft (EMAIL); policy check SOP-004/SOP-009.
+AUD-000256,USR-006,EXPORT_REPORT,RPT-RISK-DAILY,2026-12-27T19:01:00Z,Exported operational KPI summary report (synthetic data).
+AUD-000257,USR-002,CREATE_TASK,TSK-000008,2026-12-27T20:10:00Z,Created operational follow-up task via CargoMind assistant.
+AUD-000258,USR-005,CREATE_TASK,TSK-000311,2026-12-27T21:05:00Z,Created operational follow-up task via CargoMind assistant.
+AUD-000259,USR-003,APPROVE_NOTIFICATION,DRF-000028,2026-12-27T21:26:00Z,APPROVE_NOTIFICATION for shipment SHP-000530 draft (PORTAL_MESSAGE); policy check SOP-004/SOP-009.
+AUD-000260,USR-004,APPROVE_NOTIFICATION,DRF-000039,2026-12-27T21:45:00Z,APPROVE_NOTIFICATION for shipment SHP-000750 draft (PORTAL_MESSAGE); policy check SOP-004/SOP-009.
+AUD-000261,USR-005,APPROVE_NOTIFICATION,DRF-000064,2026-12-27T22:53:00Z,APPROVE_NOTIFICATION for shipment SHP-000237 draft (EMAIL); policy check SOP-004/SOP-009.
+AUD-000262,USR-004,EXPORT_REPORT,RPT-SLA-Q4,2026-12-27T23:51:00Z,Exported operational KPI summary report (synthetic data).
+AUD-000263,USR-004,REJECT_NOTIFICATION,DRF-000024,2026-12-28T03:21:00Z,REJECT_NOTIFICATION for shipment SHP-000725 draft (EMAIL); policy check SOP-004/SOP-009.
+AUD-000264,USR-003,REJECT_NOTIFICATION,DRF-000008,2026-12-28T03:50:00Z,REJECT_NOTIFICATION for shipment SHP-000720 draft (EMAIL); policy check SOP-004/SOP-009.
+AUD-000265,USR-007,UPDATE_TASK,TSK-000002,2026-12-28T06:19:00Z,Updated task progress and carrier confirmation notes.
+AUD-000266,USR-004,APPROVE_NOTIFICATION,DRF-000012,2026-12-28T07:27:00Z,APPROVE_NOTIFICATION for shipment SHP-000677 draft (EMAIL); policy check SOP-004/SOP-009.
+AUD-000267,USR-003,APPROVE_NOTIFICATION,DRF-000020,2026-12-28T07:46:00Z,APPROVE_NOTIFICATION for shipment SHP-000451 draft (EMAIL); policy check SOP-004/SOP-009.
+AUD-000268,USR-003,APPROVE_NOTIFICATION,DRF-000071,2026-12-28T10:24:00Z,APPROVE_NOTIFICATION for shipment SHP-000752 draft (EMAIL); policy check SOP-004/SOP-009.
+AUD-000269,USR-003,APPROVE_NOTIFICATION,DRF-000051,2026-12-28T10:52:00Z,APPROVE_NOTIFICATION for shipment SHP-000644 draft (EMAIL); policy check SOP-004/SOP-009.
+AUD-000270,USR-003,APPROVE_NOTIFICATION,DRF-000065,2026-12-28T10:56:00Z,APPROVE_NOTIFICATION for shipment SHP-000618 draft (EMAIL); policy check SOP-004/SOP-009.
+AUD-000271,USR-004,APPROVE_NOTIFICATION,DRF-000022,2026-12-28T14:04:00Z,APPROVE_NOTIFICATION for shipment SHP-000264 draft (EMAIL); policy check SOP-004/SOP-009.
+AUD-000272,USR-001,CREATE_TASK,TSK-000054,2026-12-28T14:48:00Z,Created operational follow-up task via CargoMind assistant.
+AUD-000273,USR-002,VIEW_SHIPMENT,SHP-000931,2026-12-28T18:44:00Z,Viewed shipment tracking timeline and risk breakdown.
+AUD-000274,USR-006,VIEW_SHIPMENT,SHP-000980,2026-12-28T19:59:00Z,Viewed shipment tracking timeline and risk breakdown.
+AUD-000275,USR-001,UPDATE_TASK,TSK-000051,2026-12-28T20:36:00Z,Updated task progress and carrier confirmation notes.
+AUD-000276,USR-004,APPROVE_NOTIFICATION,DRF-000068,2026-12-28T23:37:00Z,APPROVE_NOTIFICATION for shipment SHP-000009 draft (PORTAL_MESSAGE); policy check SOP-004/SOP-009.
+AUD-000277,USR-003,APPROVE_NOTIFICATION,DRF-000058,2026-12-29T02:40:00Z,APPROVE_NOTIFICATION for shipment SHP-000947 draft (EMAIL); policy check SOP-004/SOP-009.
+AUD-000278,USR-003,APPROVE_NOTIFICATION,DRF-000027,2026-12-29T07:41:00Z,APPROVE_NOTIFICATION for shipment SHP-000096 draft (EMAIL); policy check SOP-004/SOP-009.
+AUD-000279,USR-004,POLICY_QUERY,REF-007,2026-12-29T10:47:00Z,Retrieved SOP citation via RAG Knowledge Agent.
+AUD-000280,USR-004,CREATE_TASK,TSK-000069,2026-12-29T13:32:00Z,Created operational follow-up task via CargoMind assistant.
+AUD-000281,USR-005,APPROVE_NOTIFICATION,DRF-000059,2026-12-29T14:56:00Z,APPROVE_NOTIFICATION for shipment SHP-000795 draft (SMS_ALERT); policy check SOP-004/SOP-009.
+AUD-000282,USR-001,ACCESS_DENIED,DRF-000002,2026-12-29T15:20:00Z,ANALYST role requires MANAGER/ADMIN approval for outbound notification drafts per SOP-009.
+AUD-000283,USR-005,EXPORT_REPORT,RPT-SLA-Q4,2026-12-29T16:45:00Z,Exported operational KPI summary report (synthetic data).
+AUD-000284,USR-003,ESCALATE_SLA,SHP-000123,2026-12-29T20:05:00Z,Triggered L3 escalation for critical port congestion breach on SHP-000123 (SOP-003).
+AUD-000285,USR-004,APPROVE_NOTIFICATION,DRF-000047,2026-12-29T21:46:00Z,APPROVE_NOTIFICATION for shipment SHP-000819 draft (PORTAL_MESSAGE); policy check SOP-004/SOP-009.
+AUD-000286,USR-002,POLICY_QUERY,REF-005,2026-12-29T21:56:00Z,Retrieved SOP citation via RAG Knowledge Agent.
+AUD-000287,USR-005,REJECT_NOTIFICATION,DRF-000007,2026-12-29T21:57:00Z,REJECT_NOTIFICATION for shipment SHP-000689 draft (PORTAL_MESSAGE); policy check SOP-004/SOP-009.
+AUD-000288,USR-005,REJECT_NOTIFICATION,DRF-000074,2026-12-29T22:04:00Z,REJECT_NOTIFICATION for shipment SHP-000395 draft (EMAIL); policy check SOP-004/SOP-009.
+AUD-000289,USR-006,ACCESS_DENIED,DRF-000001,2026-12-29T22:10:00Z,AUDITOR read-only role blocked from approving notification draft per SOP-009.
+AUD-000290,USR-005,APPROVE_NOTIFICATION,DRF-000030,2026-12-29T22:27:00Z,APPROVE_NOTIFICATION for shipment SHP-000674 draft (EMAIL); policy check SOP-004/SOP-009.
+AUD-000291,USR-004,VIEW_SHIPMENT,SHP-000373,2026-12-29T22:37:00Z,Viewed shipment tracking timeline and risk breakdown.
+AUD-000292,USR-004,APPROVE_NOTIFICATION,DRF-000031,2026-12-29T23:16:00Z,APPROVE_NOTIFICATION for shipment SHP-000864 draft (PORTAL_MESSAGE); policy check SOP-004/SOP-009.
+AUD-000293,USR-005,APPROVE_NOTIFICATION,DRF-000014,2026-12-29T23:54:00Z,APPROVE_NOTIFICATION for shipment SHP-000385 draft (EMAIL); policy check SOP-004/SOP-009.
+AUD-000294,USR-004,UPDATE_TASK,TSK-000119,2026-12-30T00:06:00Z,Updated task progress and carrier confirmation notes.
+AUD-000295,USR-004,EXPORT_REPORT,RPT-SLA-Q4,2026-12-30T05:15:00Z,Exported operational KPI summary report (synthetic data).
+AUD-000296,USR-005,APPROVE_NOTIFICATION,DRF-000011,2026-12-30T07:51:00Z,APPROVE_NOTIFICATION for shipment SHP-000148 draft (EMAIL); policy check SOP-004/SOP-009.
+AUD-000297,USR-002,UPDATE_TASK,TSK-000029,2026-12-30T08:04:00Z,Updated task progress and carrier confirmation notes.
+AUD-000298,USR-004,UPDATE_TASK,TSK-000141,2026-12-30T08:24:00Z,Updated task progress and carrier confirmation notes.
+AUD-000299,USR-004,REJECT_NOTIFICATION,DRF-000046,2026-12-30T08:51:00Z,REJECT_NOTIFICATION for shipment SHP-000239 draft (EMAIL); policy check SOP-004/SOP-009.
+AUD-000300,USR-005,REJECT_NOTIFICATION,DRF-000025,2026-12-30T09:58:00Z,REJECT_NOTIFICATION for shipment SHP-000672 draft (EMAIL); policy check SOP-004/SOP-009.

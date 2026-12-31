@@ -1,0 +1,1 @@
+"""CargoMind MCP Server package."""

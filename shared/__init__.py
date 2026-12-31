@@ -1,0 +1,1 @@
+"""Shared CargoMind package."""

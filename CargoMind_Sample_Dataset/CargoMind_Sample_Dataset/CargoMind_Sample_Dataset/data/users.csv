@@ -1,0 +1,9 @@
+user_id,username,email,role,is_active
+USR-001,elena.rossi,elena.rossi@cargomind-ops.example,ANALYST,True
+USR-002,marcus.chen,marcus.chen@cargomind-ops.example,ANALYST,True
+USR-003,priya.nair,priya.nair@cargomind-ops.example,MANAGER,True
+USR-004,david.miller,david.miller@cargomind-ops.example,MANAGER,True
+USR-005,sofia.alvarez,sofia.alvarez@cargomind-ops.example,ADMIN,True
+USR-006,henrik.lind,henrik.lind@cargomind-ops.example,AUDITOR,True
+USR-007,amara.okafor,amara.okafor@cargomind-ops.example,ANALYST,True
+USR-008,noah.bennett,noah.bennett@cargomind-ops.example,AUDITOR,False

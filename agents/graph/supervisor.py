@@ -8,7 +8,14 @@ from typing import Any, Dict, List
 from agents.graph.guardrails import check_input_guardrails
 from agents.graph.state import CargoMindState
 from infra.llm import llm_connector
-from shared.constants import RISK_DISCLAIMER
+from shared.constants import RISK_DISCLAIMER, ROLE_PERMISSIONS
+
+_EXCLUDED_TEMPLATE_MARKERS = ("sample approved template", "delay advisory")
+
+
+def _is_excluded_template_section(section: Any) -> bool:
+    s = str(section or "").lower()
+    return any(marker in s for marker in _EXCLUDED_TEMPLATE_MARKERS)
 
 logger = logging.getLogger("cargomind.supervisor")
 
@@ -378,23 +385,23 @@ def synthesize_response(state: CargoMindState) -> Dict[str, Any]:
             )
 
     action_data = state.get("action_data") or {}
-    is_draft_denied = bool(
-        action_data.get("permission_denied")
-        and any("notifications:draft" in r for r in action_data.get("denied_reasons", []))
-    )
+    user_role = str(state.get("user_role", "AUDITOR")).upper()
+    is_draft_denied = "notifications:draft" not in ROLE_PERMISSIONS.get(user_role, frozenset())
+
+    filtered_citations = list(state.get("citations") or [])
+    if is_draft_denied:
+        filtered_citations = [
+            c for c in filtered_citations
+            if not _is_excluded_template_section(c.get("section"))
+        ]
 
     rag_data = state.get("rag_data") or {}
     if rag_data.get("chunks"):
         doc_refs = ", ".join(rag_data.get("document_ids", []))
         top_chunks = rag_data["chunks"][:4]
-        # Defense-in-depth: never feed email template chunks to the LLM when the caller
-        # lacks notifications:draft (e.g. AUDITOR), so the LLM cannot reproduce a draft.
+        # Defense-in-depth: never expose email template chunks when caller lacks notifications:draft
         if is_draft_denied:
-            top_chunks = [
-                c for c in top_chunks
-                if "sample approved template" not in str(c.get("section", "")).lower()
-                and "delay advisory" not in str(c.get("section", "")).lower()
-            ]
+            top_chunks = [c for c in top_chunks if not _is_excluded_template_section(c.get("section"))]
         if top_chunks:
             chunk_blocks = "\n\n---\n\n".join(
                 f"**{c['document_id']} – {c['title']}** (`{c.get('section', 'N/A')}`, score: `{c.get('score')}`)\n\n{c['excerpt']}"
@@ -411,9 +418,7 @@ def synthesize_response(state: CargoMindState) -> Dict[str, Any]:
         reasons = "\n".join(f"- {r}" for r in action_data["denied_reasons"])
         sections.append(
             "### RBAC Permission Notice (Enforced Server-Side)\n"
-            "CRITICAL: The user's role is restricted. You must NOT write, draft, quote, or reproduce "
-            "any email body, subject line, or template. Simply state clearly that their role cannot "
-            "draft emails or create tasks, and explain what operations should do at a high level.\n"
+            f"Your current role (`{user_role}`) cannot draft customer emails or create operational tasks.\n"
             f"{reasons}"
         )
     elif action_data.get("proposed_tasks") or action_data.get("notification_drafts"):
@@ -442,6 +447,12 @@ def synthesize_response(state: CargoMindState) -> Dict[str, Any]:
         try:
             from langchain_core.messages import HumanMessage, SystemMessage
 
+            draft_guard_instruction = (
+                "\n- CRITICAL: The user's role lacks `notifications:draft`. Do NOT write, draft, quote, "
+                "or reproduce any email body, subject line, or template; only explain high-level operational steps."
+                if is_draft_denied
+                else ""
+            )
             prompt = (
                 "You are CargoMind's Supervisor Agent for logistics operations. Produce a polished, "
                 "executive-ready Markdown answer using ONLY the verified evidence below.\n"
@@ -451,7 +462,8 @@ def synthesize_response(state: CargoMindState) -> Dict[str, Any]:
                 "- Use bullet points for key details and `### Recommended Actions` when applicable.\n"
                 "- Use inline backticks for IDs, statuses, and codes (`SHP-000123`, `CUSTOMS_HOLD`, `SOP-002`).\n"
                 "- Do NOT emit raw bracket tags like `【Verified Evidence】`; cite document IDs naturally (e.g., `SOP-002, Section 5`).\n"
-                "- Never invent facts, dates, risk scores, probabilities, or citations. Preserve synthetic-data disclaimers and `PENDING_APPROVAL` / draft-only wording.\n\n"
+                "- Never invent facts, dates, risk scores, probabilities, or citations. Preserve synthetic-data disclaimers and `PENDING_APPROVAL` / draft-only wording."
+                f"{draft_guard_instruction}\n\n"
                 f"USER QUESTION:\n{state.get('query', '')}\n\n"
                 f"VERIFIED EVIDENCE:\n{final_text}"
             )
@@ -518,6 +530,7 @@ def synthesize_response(state: CargoMindState) -> Dict[str, Any]:
     return {
         "final_message": final_text,
         "execution_mode": mode,
+        "citations": filtered_citations,
         "structured_data": structured,
         "suggested_followups": followups,
     }

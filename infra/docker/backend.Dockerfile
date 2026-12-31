@@ -37,7 +37,8 @@ COPY --chown=appuser:appgroup rag ./rag
 COPY --chown=appuser:appgroup mcp_server ./mcp_server
 COPY --chown=appuser:appgroup agents ./agents
 COPY --chown=appuser:appgroup backend ./backend
-COPY --chown=appuser:appgroup tests/evaluation ./tests/evaluation
+COPY --chown=appuser:appgroup tests ./tests
+COPY --chown=appuser:appgroup pytest.ini ./pytest.ini
 COPY --chown=appuser:appgroup dataset/CargoMind_Sample_Dataset ./dataset/CargoMind_Sample_Dataset
 
 USER appuser
@@ -47,4 +48,5 @@ EXPOSE 8000
 HEALTHCHECK --interval=20s --timeout=5s --start-period=15s --retries=3 \
     CMD curl -fsS http://localhost:8000/api/v1/health || exit 1
 
-CMD ["uvicorn", "backend.app.main:app", "--host", "0.0.0.0", "--port", "8000", "--workers", "2"]
+# Single worker required while evaluation results are stored in process-local memory.
+CMD ["uvicorn", "backend.app.main:app", "--host", "0.0.0.0", "--port", "8000"]

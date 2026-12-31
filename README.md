@@ -19,7 +19,7 @@
 ### Key Capabilities
 - **Zero SQLAlchemy in `agents/`:** All 5 specialized agents call **`mcp_server`** tools exclusively (`mcp_server/db_tools.py` owns all SQLAlchemy access).
 - **LLM Supervisor & Minimal Routing:** Centralized `infra/llm/` connector (Groq `openai/gpt-oss-120b` with automatic fallback chain `openai/gpt-oss-20b,llama-3.1-8b-instant`) dynamically selects only the minimal specialist agents needed per query.
-- **Fast-Path Input Guardrails:** Handles `GREETING`, `OUT_OF_SCOPE`, and `GUARDRAIL_BLOCKED` (prompt injection / destructive SQL) immediately with **zero** DB, Qdrant, or LLM overhead (`15/15` unit tests).
+- **Fast-Path Input Guardrails:** Handles `GREETING`, `OUT_OF_SCOPE`, and `GUARDRAIL_BLOCKED` (prompt injection / destructive SQL) immediately with **zero specialist-agent database, Qdrant, or LLM overhead** (`15/15` unit tests). *(Chat routes still persist conversation history in PostgreSQL.)*
 - **14-Tool MCP Server (`mcp_server/server.py`):** Exposes PostgreSQL queries, SOP-007 risk scoring, Qdrant semantic search, safe read-only SQL, and HITL-gated draft/task creation over both `stdio` and `sse` transports.
 - **Semantic RAG with Citations:** Ingests 17 SOPs & reference guides (`205` heading-aware chunks) into Qdrant using **`gemini-embedding-001` (`3072` dims, Cosine)** with metadata filters, idempotent SHA-256 skipping, and explicit lexical fallback.
 - **Deterministic SOP-007 Risk Engine:** Transparent, non-probabilistic heuristic scoring (`0–120`, `HIGH >= 60`, `MEDIUM 30–59`, `LOW < 30`) with rule-by-rule evidence.
@@ -175,10 +175,12 @@ cargomind/
   - **Google Gemini API Key** (Embeddings: `gemini-embedding-001`, 3072 dims)
   - **Langfuse Cloud Keys** *(optional, for nested OTEL trace trees)*
 
-### 1. Clone & Configure Environment
+### 1. Clone, Place Dataset & Configure Environment
 ```bash
 git clone <your-repo-url>
 cd cargomind
+# Ensure the sample dataset is extracted to dataset/CargoMind_Sample_Dataset/
+# (required by the backend Docker image build).
 cp .env.example .env
 ```
 
@@ -235,11 +237,11 @@ Expected: `17` documents processed, `205` vectors stored (`0` failures). Re-runn
 # View live logs
 docker compose logs -f backend
 
-# Run tests inside backend container
+# Run tests inside backend container (includes tests/ and pytest.ini)
 docker compose exec backend pytest -v
 
-# Run standalone MCP server (SSE mode)
-docker compose exec backend python -m mcp_server.server --transport sse --host 0.0.0.0 --port 8001
+# Run standalone MCP server (SSE mode) — publish port 8001 so host clients can connect
+docker compose run --rm -p 8001:8001 backend python -m mcp_server.server --transport sse --host 0.0.0.0 --port 8001
 
 # Stop all services
 docker compose down
@@ -275,12 +277,14 @@ Sign in at **`http://localhost:3000/settings`**. Once signed in as **`admin`**, 
 
 ## Testing & Evaluation
 
+Run tests and the 36-question benchmark directly inside the running `backend` container (all dependencies, `tests/`, and `pytest.ini` are pre-installed):
+
 ```bash
 # Unit (core + guardrails), agent, and API integration tests
-pytest -v
+docker compose exec backend pytest -v
 
 # Full 36-question live benchmark + grounding checks + Langfuse traces
-python -m tests.evaluation.run_evaluation --database-url postgresql+psycopg://cargomind:cargomind_dev_password@localhost:5432/cargomind
+docker compose exec backend python -m tests.evaluation.run_evaluation
 ```
 
 ---

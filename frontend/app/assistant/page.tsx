@@ -46,6 +46,7 @@ interface ConvSummary {
 export default function AssistantPage() {
   const [conversations, setConversations] = useState<ConvSummary[]>([]);
   const [messages, setMessages] = useState<ChatMsg[]>([]);
+  const [permissions, setPermissions] = useState<string[]>([]);
   const [input, setInput] = useState("");
   const [conversationId, setConversationId] = useState<string | undefined>(undefined);
   const [loading, setLoading] = useState(false);
@@ -60,6 +61,10 @@ export default function AssistantPage() {
   };
 
   useEffect(() => {
+    setPermissions(getStoredPermissions());
+    CargoMindAPI.me()
+      .then((res) => setPermissions(res.permissions || []))
+      .catch(() => {});
     refreshConversations();
   }, []);
 
@@ -370,7 +375,7 @@ export default function AssistantPage() {
                           </span>
                         </div>
                         <div className="text-slate-700 font-medium">{d.subject}</div>
-                        {d.draft_id && d.approval_status === "PENDING_APPROVAL" && getStoredPermissions().includes("notifications:approve") && (
+                        {d.draft_id && d.approval_status === "PENDING_APPROVAL" && permissions.includes("notifications:approve") && (
                           <div className="flex gap-2 pt-1">
                             <button
                               onClick={async () => {

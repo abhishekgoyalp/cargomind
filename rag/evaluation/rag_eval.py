@@ -3,20 +3,22 @@
 import csv
 from pathlib import Path
 import re
-from typing import Any, Dict, List
+from typing import Any, Dict, List, Optional
 
+from rag.loaders import get_dataset_dir
 from rag.retrieval import KnowledgeRetriever
 
 _DOC_REF_RE = re.compile(r"\b(?:SOP|REF)-\d{3}\b", flags=re.IGNORECASE)
 
 
 def evaluate_rag_retrieval(
-    dataset_dir: Path = Path("dataset/CargoMind_Sample_Dataset"),
+    dataset_dir: Optional[Path] = None,
     top_k: int = 5,
 ) -> Dict[str, Any]:
     """Measure retrieval hit-rate over RAG questions in evaluation_questions.csv."""
-    csv_path = dataset_dir / "data" / "evaluation_questions.csv"
-    retriever = KnowledgeRetriever(dataset_dir=dataset_dir)
+    base_dir = dataset_dir if dataset_dir is not None else get_dataset_dir()
+    csv_path = base_dir / "data" / "evaluation_questions.csv"
+    retriever = KnowledgeRetriever(dataset_dir=base_dir)
     details: List[Dict[str, Any]] = []
     hits = 0
 

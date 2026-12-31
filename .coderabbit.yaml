@@ -1,0 +1,67 @@
+# CodeRabbit configuration for CargoMind – Agentic AI Logistics Operations Assistant
+language: "en-US"
+early_access: false
+
+reviews:
+  profile: "assertive"
+  request_changes_workflow: false
+  high_level_summary: true
+  poem: false
+  review_status: true
+  collapse_walkthrough: false
+  auto_review:
+    enabled: true
+    drafts: false
+  path_filters:
+    - "!dataset/**"
+    - "!CargoMind_Sample_Dataset/**"
+    - "!frontend/node_modules/**"
+    - "!frontend/.next/**"
+    - "!frontend/package-lock.json"
+    - "!tests/evaluation/results/**"
+    - "!trace-*.json"
+  path_instructions:
+    - path: "agents/**"
+      instructions: |
+        - Strictly enforce ZERO `sqlalchemy` or direct `database` imports inside `agents/`; all DB access must go through `mcp_server` tools.
+        - Verify input guardrails (`GREETING`, `OUT_OF_SCOPE`, `GUARDRAIL_BLOCKED`) run before specialist agents.
+        - Verify `action_agent` enforces `ROLE_PERMISSIONS` for `notifications:draft` and `tasks:create`, and never auto-sends external communications.
+        - Ensure numeric SOP-007 risk scores are always labeled heuristic (never ML probabilities).
+        - Ensure `supervisor.py` keeps minimal routing and strips email template chunks when `notifications:draft` is denied.
+    - path: "backend/**"
+      instructions: |
+        - Keep API routes thin and enforce `require_permission(...)` server-side on every protected endpoint.
+        - Ensure zero hardcoded secrets, passwords, API keys, or JWT secrets.
+        - Verify audit logging records sensitive actions and `ACCESS_DENIED` events.
+        - Verify Langfuse v5 OTEL spans never log sensitive credentials.
+    - path: "mcp_server/**"
+      instructions: |
+        - Validate that `run_readonly_sql` blocks all mutation keywords, comments, and multi-statement SQL, and enforces `LIMIT`.
+        - Verify `create_notification_draft` always persists `approval_status = 'PENDING_APPROVAL'` and never transmits externally.
+    - path: "rag/**"
+      instructions: |
+        - Ensure no fake or placeholder embeddings are ever generated.
+        - Verify `safe_resolve_path` prevents path traversal when loading documents from `rag_manifest.json`.
+        - Preserve full metadata and section headings across chunking and citations.
+    - path: "frontend/**"
+      instructions: |
+        - Check TypeScript strict safety and proper handling of loading/empty/error states.
+        - Verify RBAC UI gates (hiding restricted nav items and Approve/Reject buttons when lacking permissions) match backend rules.
+        - Do not render untrusted HTML via `dangerouslySetInnerHTML`; use `react-markdown`.
+    - path: "infra/**"
+      instructions: |
+        - Enforce Docker production best practices: multi-stage builds, non-root users, health checks, minimal base images, and no secrets baked into layers.
+  tools:
+    ruff:
+      enabled: true
+    eslint:
+      enabled: true
+    hadolint:
+      enabled: true
+    yamllint:
+      enabled: true
+    gitleaks:
+      enabled: true
+
+chat:
+  auto_reply: true

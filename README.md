@@ -291,11 +291,25 @@ docker compose exec backend python -m tests.evaluation.run_evaluation
 
 ## Screenshots
 
-Drop fresh captures from your live running app into `docs/screenshots/`:
-- `docs/screenshots/dashboard.png` — Operations Dashboard with KPIs, carrier delay chart, and SOP-007 risk distribution
-- `docs/screenshots/assistant.png` — AI Logistics Assistant with SSE streaming, Markdown tables, grounding badge, inline HITL Approve/Reject card, and saved PostgreSQL history sidebar
-- `docs/screenshots/approvals.png` — Human-in-the-Loop Approvals showing draft status, created date, and reviewer metadata
-- `docs/screenshots/langfuse-trace.png` — Nested Langfuse v5 trace tree (`supervisor_plan` → `agent:*` → `generation:groq:openai/gpt-oss-120b` → `verifier_grounding`)
+### Operations Dashboard
+![CargoMind Operations Dashboard](docs/screenshots/dashboard.png)
+
+### Analytics & SLA Performance
+![CargoMind Analytics & SLA Performance](docs/screenshots/analytics.png)
+
+### AI Logistics Assistant (Live Chat, Rendered Markdown, Saved PostgreSQL History)
+![CargoMind AI Logistics Assistant Live Chat](docs/screenshots/assistant-chat.png)
+
+### Shipment Detail & SOP-007 Heuristic Risk Breakdown (`SHP-000123`)
+![CargoMind Shipment Detail](docs/screenshots/shipment-detail.png)
+
+### Human-in-the-Loop Approvals (`PENDING_APPROVAL` Drafts with Created Date)
+![CargoMind Human-in-the-Loop Approvals](docs/screenshots/approvals.png)
+
+### Authentication, ADMIN User Management & RBAC Matrix
+![CargoMind Authentication & Role Management](docs/screenshots/settings.png)
+
+*(Optional)* Add a Langfuse v5 nested trace screenshot at `docs/screenshots/langfuse-trace.png` from your Langfuse Cloud dashboard (`supervisor_plan` → `agent:*` → `generation:groq:openai/gpt-oss-120b` → `verifier_grounding`).
 
 ---
 

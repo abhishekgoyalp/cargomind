@@ -130,10 +130,13 @@ def run_ingestion(
 
 
 def main() -> None:
+    import sys
     from dotenv import load_dotenv
     load_dotenv()
     report = run_ingestion()
     print(json.dumps(report.to_dict(), indent=2))
+    if report.status != "completed":
+        sys.exit(1)
 
 
 if __name__ == "__main__":

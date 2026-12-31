@@ -1,0 +1,14 @@
+.git
+.gitignore
+.venv
+__pycache__
+*.pyc
+*.pyo
+.pytest_cache
+.env
+frontend/node_modules
+frontend/.next
+CargoMind_Sample_Dataset
+*.log
+trace-*.json
+tests/evaluation/results

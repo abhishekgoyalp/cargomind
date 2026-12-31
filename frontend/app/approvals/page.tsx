@@ -66,7 +66,19 @@ export default function ApprovalsPage() {
                 {d.approval_status} · {d.channel}
               </span>
             </div>
-            <div className="text-xs text-slate-500">To: {d.recipient} · Subject: <strong>{d.subject}</strong></div>
+            <div className="text-xs text-slate-500">
+              To: {d.recipient} · Subject: <strong>{d.subject}</strong>
+              {d.created_at && (
+                <span className="ml-2 text-slate-400">
+                  · Created: {new Date(d.created_at).toLocaleString()}
+                </span>
+              )}
+              {d.approved_by && (
+                <span className="ml-2 text-slate-500">
+                  · Reviewed by: <strong>{d.approved_by}</strong>
+                </span>
+              )}
+            </div>
             <div className="text-sm text-slate-700 bg-slate-50 rounded-lg p-3 whitespace-pre-wrap border border-slate-100">
               {d.body}
             </div>

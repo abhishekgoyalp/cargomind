@@ -4,8 +4,6 @@ import time
 from typing import Any, Dict, Optional
 import uuid
 
-from sqlalchemy.orm import Session
-
 from agents.action_agent import run_action_agent
 from agents.analytics_agent import run_analytics_agent
 from agents.graph.routing import route_next_agent
@@ -135,19 +133,19 @@ def _traced_node(name: str, fn):
     return _wrapped
 
 
-def build_cargomind_graph(db: Session, retriever: Optional[KnowledgeRetriever] = None):
-    """Build and compile the LangGraph multi-agent workflow with verifier & nested spans."""
+def build_cargomind_graph(retriever: Optional[KnowledgeRetriever] = None):
+    """Build and compile the LangGraph multi-agent workflow (zero SQLAlchemy; calls MCP tools)."""
     from langgraph.checkpoint.memory import MemorySaver
     from langgraph.graph import END, StateGraph
 
     workflow = StateGraph(CargoMindState)
 
     workflow.add_node("supervisor", _traced_node("supervisor_plan", classify_and_plan))
-    workflow.add_node("shipment_agent", _traced_node("agent:shipment_agent", lambda st: run_shipment_agent(st, db)))
-    workflow.add_node("risk_agent", _traced_node("agent:risk_agent", lambda st: run_risk_agent(st, db)))
-    workflow.add_node("analytics_agent", _traced_node("agent:analytics_agent", lambda st: run_analytics_agent(st, db)))
+    workflow.add_node("shipment_agent", _traced_node("agent:shipment_agent", run_shipment_agent))
+    workflow.add_node("risk_agent", _traced_node("agent:risk_agent", run_risk_agent))
+    workflow.add_node("analytics_agent", _traced_node("agent:analytics_agent", run_analytics_agent))
     workflow.add_node("rag_agent", _traced_node("agent:rag_agent", lambda st: run_rag_agent(st, retriever)))
-    workflow.add_node("action_agent", _traced_node("agent:action_agent", lambda st: run_action_agent(st, db)))
+    workflow.add_node("action_agent", _traced_node("agent:action_agent", run_action_agent))
     workflow.add_node("synthesizer", _traced_node("synthesizer", synthesize_response))
     workflow.add_node("verifier", _traced_node("verifier_grounding", verify_grounding))
 
@@ -173,7 +171,7 @@ def build_cargomind_graph(db: Session, retriever: Optional[KnowledgeRetriever] =
     return workflow.compile(checkpointer=checkpointer)
 
 
-def _execute_fallback_pipeline(state: CargoMindState, db: Session, retriever: Optional[KnowledgeRetriever]) -> CargoMindState:
+def _execute_fallback_pipeline(state: CargoMindState, retriever: Optional[KnowledgeRetriever]) -> CargoMindState:
     """Direct sequential execution matching the exact LangGraph routing if langgraph isn't installed."""
     state.update(classify_and_plan(state))
     for _ in range(state.get("max_steps", 8)):
@@ -181,22 +179,23 @@ def _execute_fallback_pipeline(state: CargoMindState, db: Session, retriever: Op
         if nxt == "synthesizer":
             break
         if nxt == "shipment_agent":
-            state.update(run_shipment_agent(state, db))
+            state.update(run_shipment_agent(state))
         elif nxt == "risk_agent":
-            state.update(run_risk_agent(state, db))
+            state.update(run_risk_agent(state))
         elif nxt == "analytics_agent":
-            state.update(run_analytics_agent(state, db))
+            state.update(run_analytics_agent(state))
         elif nxt == "rag_agent":
             state.update(run_rag_agent(state, retriever))
         elif nxt == "action_agent":
-            state.update(run_action_agent(state, db))
+            state.update(run_action_agent(state))
     state.update(synthesize_response(state))
+    state.update(verify_grounding(state))
     return state
 
 
 def run_assistant_query(
     query: str,
-    db: Session,
+    db: Any = None,  # kept optional for backward compatibility; agents use MCP server exclusively
     *,
     conversation_id: Optional[str] = None,
     conversation_history: Optional[list] = None,
@@ -204,7 +203,7 @@ def run_assistant_query(
     user_role: str = "ANALYST",
     retriever: Optional[KnowledgeRetriever] = None,
 ) -> AgentResponse:
-    """Execute a multi-agent query via LangGraph and return a structured AgentResponse."""
+    """Execute a multi-agent query via LangGraph + MCP tools and return a structured AgentResponse."""
     t0 = time.perf_counter()
     conv_id = conversation_id or f"conv-{uuid.uuid4().hex[:10]}"
     req_id = f"req-{uuid.uuid4().hex[:10]}"
@@ -224,10 +223,10 @@ def run_assistant_query(
     }
 
     try:
-        graph = build_cargomind_graph(db, retriever=retriever)
+        graph = build_cargomind_graph(retriever=retriever)
         final_state = graph.invoke(initial_state, config={"configurable": {"thread_id": conv_id}})
     except ImportError:
-        final_state = _execute_fallback_pipeline(initial_state, db, retriever)
+        final_state = _execute_fallback_pipeline(initial_state, retriever)
 
     latency_ms = round((time.perf_counter() - t0) * 1000, 2)
     response = AgentResponse(

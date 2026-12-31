@@ -7,75 +7,26 @@ from typing import Any, Dict, List
 
 from agents.graph.guardrails import check_input_guardrails
 from agents.graph.state import CargoMindState
-from shared.constants import RISK_DISCLAIMER
+from infra.llm import llm_connector
+from shared.constants import RISK_DISCLAIMER, ROLE_PERMISSIONS
+
+_EXCLUDED_TEMPLATE_MARKERS = ("sample approved template", "delay advisory")
+
+
+def _is_excluded_template_section(section: Any) -> bool:
+    s = str(section or "").lower()
+    return any(marker in s for marker in _EXCLUDED_TEMPLATE_MARKERS)
 
 logger = logging.getLogger("cargomind.supervisor")
 
+
 def _has_llm_credentials() -> bool:
-    provider = os.getenv("LLM_PROVIDER", "groq").strip().lower()
-    if provider == "groq" and os.getenv("GROQ_API_KEY", "").strip():
-        return True
-    if provider == "openai" and os.getenv("OPENAI_API_KEY", "").strip():
-        return True
-    # Auto-detect whichever key is configured
-    return bool(os.getenv("GROQ_API_KEY", "").strip() or os.getenv("OPENAI_API_KEY", "").strip())
+    return llm_connector.has_credentials()
 
 
 def _build_llm_candidates():
-    """Return ordered list of (ChatOpenAI, provider, model_name) including fallback models."""
-    from langchain_openai import ChatOpenAI
-
-    timeout = float(os.getenv("LLM_TIMEOUT_SECONDS", "30"))
-    provider = os.getenv("LLM_PROVIDER", "groq").strip().lower()
-    groq_key = os.getenv("GROQ_API_KEY", "").strip()
-    openai_key = os.getenv("OPENAI_API_KEY", "").strip()
-    candidates = []
-
-    def _parse_models(primary: str, fallbacks_csv: str) -> List[str]:
-        models = [primary.strip()] if primary.strip() else []
-        for m in fallbacks_csv.split(","):
-            name = m.strip()
-            if name and name not in models:
-                models.append(name)
-        return models
-
-    groq_candidates = []
-    if groq_key:
-        base_url = os.getenv("GROQ_BASE_URL", "https://api.groq.com/openai/v1")
-        for model_name in _parse_models(
-            os.getenv("GROQ_MODEL", "openai/gpt-oss-120b"),
-            os.getenv("GROQ_FALLBACK_MODELS", "openai/gpt-oss-20b,llama-3.1-8b-instant"),
-        ):
-            groq_candidates.append(
-                (
-                    ChatOpenAI(api_key=groq_key, base_url=base_url, model=model_name, temperature=0, timeout=timeout),
-                    "groq",
-                    model_name,
-                )
-            )
-
-    openai_candidates = []
-    if openai_key:
-        for model_name in _parse_models(
-            os.getenv("OPENAI_MODEL", "gpt-4o-mini"),
-            os.getenv("OPENAI_FALLBACK_MODELS", ""),
-        ):
-            openai_candidates.append(
-                (
-                    ChatOpenAI(api_key=openai_key, model=model_name, temperature=0, timeout=timeout),
-                    "openai",
-                    model_name,
-                )
-            )
-
-    if provider == "openai":
-        candidates.extend(openai_candidates)
-        candidates.extend(groq_candidates)
-    else:
-        candidates.extend(groq_candidates)
-        candidates.extend(openai_candidates)
-
-    return candidates
+    """Delegate provider & fallback model construction to centralized llm_connector."""
+    return llm_connector.build_candidates()
 
 
 _SHIPMENT_RE = re.compile(r"\bSHP-\d{6}\b", flags=re.IGNORECASE)
@@ -433,22 +384,44 @@ def synthesize_response(state: CargoMindState) -> Dict[str, Any]:
                 f"- Retrieved **{len(analytics_data['access_denied_logs'])}** recent access-denied records."
             )
 
+    action_data = state.get("action_data") or {}
+    user_role = str(state.get("user_role", "AUDITOR")).upper()
+    is_draft_denied = "notifications:draft" not in ROLE_PERMISSIONS.get(user_role, frozenset())
+
+    filtered_citations = list(state.get("citations") or [])
+    if is_draft_denied:
+        filtered_citations = [
+            c for c in filtered_citations
+            if not _is_excluded_template_section(c.get("section"))
+        ]
+
     rag_data = state.get("rag_data") or {}
     if rag_data.get("chunks"):
         doc_refs = ", ".join(rag_data.get("document_ids", []))
         top_chunks = rag_data["chunks"][:4]
-        chunk_blocks = "\n\n---\n\n".join(
-            f"**{c['document_id']} – {c['title']}** (`{c.get('section', 'N/A')}`, score: `{c.get('score')}`)\n\n{c['excerpt']}"
-            for c in top_chunks
-        )
-        sections.append(
-            f"### Policy & SOP Guidance ({doc_refs})\n"
-            f"- Retrieval source: `{rag_data.get('backend', 'unknown')}`\n\n"
-            f"{chunk_blocks}"
-        )
+        # Defense-in-depth: never expose email template chunks when caller lacks notifications:draft
+        if is_draft_denied:
+            top_chunks = [c for c in top_chunks if not _is_excluded_template_section(c.get("section"))]
+        if top_chunks:
+            chunk_blocks = "\n\n---\n\n".join(
+                f"**{c['document_id']} – {c['title']}** (`{c.get('section', 'N/A')}`, score: `{c.get('score')}`)\n\n{c['excerpt']}"
+                for c in top_chunks
+            )
+            sections.append(
+                f"### Policy & SOP Guidance ({doc_refs})\n"
+                f"- Retrieval source: `{rag_data.get('backend', 'unknown')}`\n\n"
+                f"{chunk_blocks}"
+            )
 
-    action_data = state.get("action_data") or {}
-    if action_data.get("proposed_tasks") or action_data.get("notification_drafts"):
+    if action_data.get("permission_denied") and action_data.get("denied_reasons"):
+        structured["actions"] = action_data
+        reasons = "\n".join(f"- {r}" for r in action_data["denied_reasons"])
+        sections.append(
+            "### RBAC Permission Notice (Enforced Server-Side)\n"
+            f"Your current role (`{user_role}`) cannot draft customer emails or create operational tasks.\n"
+            f"{reasons}"
+        )
+    elif action_data.get("proposed_tasks") or action_data.get("notification_drafts"):
         structured["actions"] = action_data
         lines = []
         for t in action_data.get("proposed_tasks", []):
@@ -474,6 +447,12 @@ def synthesize_response(state: CargoMindState) -> Dict[str, Any]:
         try:
             from langchain_core.messages import HumanMessage, SystemMessage
 
+            draft_guard_instruction = (
+                "\n- CRITICAL: The user's role lacks `notifications:draft`. Do NOT write, draft, quote, "
+                "or reproduce any email body, subject line, or template; only explain high-level operational steps."
+                if is_draft_denied
+                else ""
+            )
             prompt = (
                 "You are CargoMind's Supervisor Agent for logistics operations. Produce a polished, "
                 "executive-ready Markdown answer using ONLY the verified evidence below.\n"
@@ -483,7 +462,8 @@ def synthesize_response(state: CargoMindState) -> Dict[str, Any]:
                 "- Use bullet points for key details and `### Recommended Actions` when applicable.\n"
                 "- Use inline backticks for IDs, statuses, and codes (`SHP-000123`, `CUSTOMS_HOLD`, `SOP-002`).\n"
                 "- Do NOT emit raw bracket tags like `【Verified Evidence】`; cite document IDs naturally (e.g., `SOP-002, Section 5`).\n"
-                "- Never invent facts, dates, risk scores, probabilities, or citations. Preserve synthetic-data disclaimers and `PENDING_APPROVAL` / draft-only wording.\n\n"
+                "- Never invent facts, dates, risk scores, probabilities, or citations. Preserve synthetic-data disclaimers and `PENDING_APPROVAL` / draft-only wording."
+                f"{draft_guard_instruction}\n\n"
                 f"USER QUESTION:\n{state.get('query', '')}\n\n"
                 f"VERIFIED EVIDENCE:\n{final_text}"
             )
@@ -550,6 +530,7 @@ def synthesize_response(state: CargoMindState) -> Dict[str, Any]:
     return {
         "final_message": final_text,
         "execution_mode": mode,
+        "citations": filtered_citations,
         "structured_data": structured,
         "suggested_followups": followups,
     }

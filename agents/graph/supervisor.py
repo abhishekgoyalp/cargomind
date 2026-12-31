@@ -7,75 +7,19 @@ from typing import Any, Dict, List
 
 from agents.graph.guardrails import check_input_guardrails
 from agents.graph.state import CargoMindState
+from infra.llm import llm_connector
 from shared.constants import RISK_DISCLAIMER
 
 logger = logging.getLogger("cargomind.supervisor")
 
+
 def _has_llm_credentials() -> bool:
-    provider = os.getenv("LLM_PROVIDER", "groq").strip().lower()
-    if provider == "groq" and os.getenv("GROQ_API_KEY", "").strip():
-        return True
-    if provider == "openai" and os.getenv("OPENAI_API_KEY", "").strip():
-        return True
-    # Auto-detect whichever key is configured
-    return bool(os.getenv("GROQ_API_KEY", "").strip() or os.getenv("OPENAI_API_KEY", "").strip())
+    return llm_connector.has_credentials()
 
 
 def _build_llm_candidates():
-    """Return ordered list of (ChatOpenAI, provider, model_name) including fallback models."""
-    from langchain_openai import ChatOpenAI
-
-    timeout = float(os.getenv("LLM_TIMEOUT_SECONDS", "30"))
-    provider = os.getenv("LLM_PROVIDER", "groq").strip().lower()
-    groq_key = os.getenv("GROQ_API_KEY", "").strip()
-    openai_key = os.getenv("OPENAI_API_KEY", "").strip()
-    candidates = []
-
-    def _parse_models(primary: str, fallbacks_csv: str) -> List[str]:
-        models = [primary.strip()] if primary.strip() else []
-        for m in fallbacks_csv.split(","):
-            name = m.strip()
-            if name and name not in models:
-                models.append(name)
-        return models
-
-    groq_candidates = []
-    if groq_key:
-        base_url = os.getenv("GROQ_BASE_URL", "https://api.groq.com/openai/v1")
-        for model_name in _parse_models(
-            os.getenv("GROQ_MODEL", "openai/gpt-oss-120b"),
-            os.getenv("GROQ_FALLBACK_MODELS", "openai/gpt-oss-20b,llama-3.1-8b-instant"),
-        ):
-            groq_candidates.append(
-                (
-                    ChatOpenAI(api_key=groq_key, base_url=base_url, model=model_name, temperature=0, timeout=timeout),
-                    "groq",
-                    model_name,
-                )
-            )
-
-    openai_candidates = []
-    if openai_key:
-        for model_name in _parse_models(
-            os.getenv("OPENAI_MODEL", "gpt-4o-mini"),
-            os.getenv("OPENAI_FALLBACK_MODELS", ""),
-        ):
-            openai_candidates.append(
-                (
-                    ChatOpenAI(api_key=openai_key, model=model_name, temperature=0, timeout=timeout),
-                    "openai",
-                    model_name,
-                )
-            )
-
-    if provider == "openai":
-        candidates.extend(openai_candidates)
-        candidates.extend(groq_candidates)
-    else:
-        candidates.extend(groq_candidates)
-        candidates.extend(openai_candidates)
-
-    return candidates
+    """Delegate provider & fallback model construction to centralized llm_connector."""
+    return llm_connector.build_candidates()
 
 
 _SHIPMENT_RE = re.compile(r"\bSHP-\d{6}\b", flags=re.IGNORECASE)
@@ -433,22 +377,46 @@ def synthesize_response(state: CargoMindState) -> Dict[str, Any]:
                 f"- Retrieved **{len(analytics_data['access_denied_logs'])}** recent access-denied records."
             )
 
+    action_data = state.get("action_data") or {}
+    is_draft_denied = bool(
+        action_data.get("permission_denied")
+        and any("notifications:draft" in r for r in action_data.get("denied_reasons", []))
+    )
+
     rag_data = state.get("rag_data") or {}
     if rag_data.get("chunks"):
         doc_refs = ", ".join(rag_data.get("document_ids", []))
         top_chunks = rag_data["chunks"][:4]
-        chunk_blocks = "\n\n---\n\n".join(
-            f"**{c['document_id']} – {c['title']}** (`{c.get('section', 'N/A')}`, score: `{c.get('score')}`)\n\n{c['excerpt']}"
-            for c in top_chunks
-        )
-        sections.append(
-            f"### Policy & SOP Guidance ({doc_refs})\n"
-            f"- Retrieval source: `{rag_data.get('backend', 'unknown')}`\n\n"
-            f"{chunk_blocks}"
-        )
+        # Defense-in-depth: never feed email template chunks to the LLM when the caller
+        # lacks notifications:draft (e.g. AUDITOR), so the LLM cannot reproduce a draft.
+        if is_draft_denied:
+            top_chunks = [
+                c for c in top_chunks
+                if "sample approved template" not in str(c.get("section", "")).lower()
+                and "delay advisory" not in str(c.get("section", "")).lower()
+            ]
+        if top_chunks:
+            chunk_blocks = "\n\n---\n\n".join(
+                f"**{c['document_id']} – {c['title']}** (`{c.get('section', 'N/A')}`, score: `{c.get('score')}`)\n\n{c['excerpt']}"
+                for c in top_chunks
+            )
+            sections.append(
+                f"### Policy & SOP Guidance ({doc_refs})\n"
+                f"- Retrieval source: `{rag_data.get('backend', 'unknown')}`\n\n"
+                f"{chunk_blocks}"
+            )
 
-    action_data = state.get("action_data") or {}
-    if action_data.get("proposed_tasks") or action_data.get("notification_drafts"):
+    if action_data.get("permission_denied") and action_data.get("denied_reasons"):
+        structured["actions"] = action_data
+        reasons = "\n".join(f"- {r}" for r in action_data["denied_reasons"])
+        sections.append(
+            "### RBAC Permission Notice (Enforced Server-Side)\n"
+            "CRITICAL: The user's role is restricted. You must NOT write, draft, quote, or reproduce "
+            "any email body, subject line, or template. Simply state clearly that their role cannot "
+            "draft emails or create tasks, and explain what operations should do at a high level.\n"
+            f"{reasons}"
+        )
+    elif action_data.get("proposed_tasks") or action_data.get("notification_drafts"):
         structured["actions"] = action_data
         lines = []
         for t in action_data.get("proposed_tasks", []):

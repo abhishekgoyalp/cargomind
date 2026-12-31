@@ -11,7 +11,7 @@ import {
   User as UserIcon,
 } from "lucide-react";
 import { MarkdownRenderer } from "@/components/assistant/MarkdownRenderer";
-import { CargoMindAPI, getStoredToken } from "@/services/api";
+import { CargoMindAPI, getStoredPermissions, getStoredToken } from "@/services/api";
 import type { AgentResponse, Citation } from "@/types";
 
 const API_BASE = process.env.NEXT_PUBLIC_API_URL || "http://localhost:8000/api/v1";
@@ -370,7 +370,7 @@ export default function AssistantPage() {
                           </span>
                         </div>
                         <div className="text-slate-700 font-medium">{d.subject}</div>
-                        {d.draft_id && d.approval_status === "PENDING_APPROVAL" && (
+                        {d.draft_id && d.approval_status === "PENDING_APPROVAL" && getStoredPermissions().includes("notifications:approve") && (
                           <div className="flex gap-2 pt-1">
                             <button
                               onClick={async () => {

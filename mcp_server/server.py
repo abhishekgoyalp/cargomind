@@ -28,14 +28,17 @@ from database.queries.analytics import (
 )
 from database.repositories import AuditRepository, NotificationRepository, ShipmentRepository, TaskRepository
 from database.schema.models import NotificationDraft, OperationalTask
-from agents.tools import (
+from mcp_server.db_tools import (
     calculate_shipment_risk_tool,
     execute_safe_readonly_sql,
     get_access_denied_logs,
     get_customer_details as _get_customer_details,
+    get_open_tasks_breakdown as _get_open_tasks_breakdown,
     get_open_tasks_for_shipment,
+    get_pending_drafts_summary as _get_pending_drafts_summary,
     get_shipment_details as _get_shipment_details,
     get_shipment_events as _get_shipment_events,
+    scan_critical_at_risk as _scan_critical_at_risk,
     search_shipments as _search_shipments,
 )
 from rag.retrieval import KnowledgeRetriever
@@ -110,6 +113,21 @@ def mcp_get_stale_shipments(hours: int = 48) -> Dict[str, Any]:
     with session_scope() as db:
         items = _get_stale_shipments(db, hours=hours)
         return {"threshold_hours": hours, "count": len(items), "shipments": items[:20]}
+
+
+def mcp_scan_critical_at_risk() -> Dict[str, Any]:
+    with session_scope() as db:
+        return _scan_critical_at_risk(db)
+
+
+def mcp_get_open_tasks_breakdown() -> List[Dict[str, Any]]:
+    with session_scope() as db:
+        return _get_open_tasks_breakdown(db)
+
+
+def mcp_get_pending_drafts_summary() -> Dict[str, Any]:
+    with session_scope() as db:
+        return _get_pending_drafts_summary(db)
 
 
 def mcp_get_overview_metrics() -> Dict[str, Any]:
